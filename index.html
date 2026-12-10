@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудитор .env-конфигов</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>Аудитор .env-конфигов</h1>
+            <p>Проверка конфигурационных файлов и генерация безопасного шаблона</p>
+        </header>
+
+        <section class="card">
+            <h2>Исходный конфиг</h2>
+
+            <textarea id="envInput" placeholder="Введите содержимое .env файла..."></textarea>
+
+            <div class="buttons">
+                <button id="sampleBtn" class="secondary">Вставить тестовый .env</button>
+                <button id="checkBtn" class="primary">Проверить конфиг</button>
+                <button id="generateBtn" class="secondary">Сформировать .env.example</button>
+            </div>
+
+            <p id="appStatus"></p>
+        </section>
+
+        <section class="card">
+            <div class="section-title">
+                <h2>Результаты проверки</h2>
+
+                <select id="filterSelect">
+                    <option value="all">Все</option>
+                    <option value="errors">Только ошибки</option>
+                </select>
+            </div>
+
+            <div class="statistics">
+                <div class="stat">
+                    <span>Всего строк</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Валидных</span>
+                    <strong id="validCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>С ошибками</span>
+                    <strong id="errorCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Синтаксических</span>
+                    <strong id="syntaxCount">0</strong>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№ строки</th>
+                            <th>Ключ</th>
+                            <th>Значение</th>
+                            <th>Статус / Описание ошибки</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Результатов пока нет
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Безопасный .env.example</h2>
+
+            <pre id="exampleOutput">Здесь появится результат генерации</pre>
+
+            <div class="buttons">
+                <button id="copyBtn" class="secondary" disabled>Копировать</button>
+                <button id="downloadBtn" class="primary" disabled>Скачать .env.example</button>
+            </div>
+
+            <p id="copyStatus"></p>
+        </section>
+
+        <footer>
+            Аудитор конфигурационных файлов
+        </footer>
+
+    </main>
+
+</body>
+</html>
